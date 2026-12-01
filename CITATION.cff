@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite the preprint and the repository revision used for reproduction."
+type: software
+title: "The first fractional chamber optimum for eight-mark real Golomb rulers"
+authors:
+  - family-names: "高坚果"
+date-released: 2026-12-01
+repository-code: "https://github.com/Bjjd-gjg/1"

@@ -1,0 +1,12 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+EightMark.F8_eq_40 {F : Type} [Field F] [LE F] [LT F] [LawfulOrderLT F] [IsLinearOrder F] [OrderedRing F] :
+  attainable 40 ∧ ∀ (t : F), attainable t → 40 ≤ t
+'EightMark.F8_eq_40' depends on axioms: [propext, Classical.choice, Quot.sound, allLeaves._native.decide.ax_1_1]
+EightMark.short_face_unique {F : Type} [Field F] [LE F] [LT F] [LawfulOrderLT F] [IsLinearOrder F] [OrderedRing F]
+  (l : List RulerCover.Edge) (hl : legal l) (x y : Nat → F) (x0 : x 0 = 0) (y0 : y 0 = 0)
+  (hx : RulerLP.inOrder l.toArray x) (hy : RulerLP.inOrder l.toArray y) (best : RulerLP.shortestFor l.toArray x)
+  (length_eq : y 7 = x 7) (short : x 7 < 40) (k : Nat) : k < 8 → x k = y k
+'EightMark.short_face_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ allLeaves._native.decide.ax_1_1]

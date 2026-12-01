@@ -1,0 +1,275 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{fontspec,xeCJK,amsmath,amssymb,amsthm,booktabs,array}
+\setCJKmainfont{FandolSong-Regular.otf}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={The first fractional chamber optimum for eight-mark real Golomb rulers},pdfauthor={高坚果}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\R}{\mathbb{R}}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\title{\vspace{-1em}The first fractional chamber optimum\\for eight-mark real Golomb rulers}
+\author{高坚果}
+\date{1 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A real Golomb ruler has pairwise distances at least one, themselves separated
+by at least one. Fixing their order defines a polyhedral chamber. We determine
+the first length at which the optimal face of an eight-mark chamber contains
+a nonintegral point. The threshold is 40, six above the global optimum. Of the
+596 chambers with minimum at most 40, up to reflection, 595 have a unique
+integer minimizer. The remaining optimal face is a segment with one
+half-integral endpoint. Dilation followed by flooring reduces the real problem
+to finite distance orders. Integer dual certificates exclude shorter fractional
+optima. The threshold and uniqueness below it are formalized in Lean, and two
+exact computations classify the faces at the threshold.
+\end{abstract}
+
+\section{The first fractional optimum}
+Write $0=x_0<x_1<\cdots<x_{n-1}$ and $\delta_{ij}=x_j-x_i$ for $i<j$.
+We require $\delta_{ij}\ge1$ and $|\delta_{ij}-\delta_{kl}|\ge1$ for distinct
+pairs. For a prescribed order of the $m=\binom n2$ pairs, write $d_r$ for
+the distance of the $r$th pair. The chamber has inequalities $d_1\ge1$ and
+$d_{r+1}-d_r\ge1$ for $1\le r<m$. Its optimal face minimizes $x_{n-1}$.
+Let $F_n$ be the least length of a nonintegral vertex on such a face, whenever
+one exists. Reflection sends the marks to $x_{n-1}-x_{n-1-i}$.
+
+Notik asks how close a nonintegral chamber optimum can come to the shortest
+integer ruler \cite[\S10, fourth question]{Notik}. The seven-mark threshold
+is 33 and its global optimum is 25 \cite[\S6]{Notik}. The eight-mark global
+optimum is already known to be 34. Distance orders also arise in the
+enumeration of integer Golomb rulers by Beck, Bogart and Pham \cite{Beck}.
+
+\begin{theorem}\label{main}
+For eight marks, $F_8=40$. Up to reflection, every chamber with minimum
+length at most 40 has a unique integral minimizer, with one exception.
+In the exceptional chamber the complete optimal face is
+\[
+ \{(0,2,3,15,22,26,t,40):\ 63/2\le t\le 32\}.
+\]
+\end{theorem}
+The statement distinguishes minimizing within a fixed order from minimizing
+over all orders. It also determines the first length for a nonintegral point
+anywhere on an optimal face. The chamber counts by length are
+\[
+\begin{array}{c|rrrrrrr}
+\text{Minimum}&34&35&36&37&38&39&40\\ \hline
+\text{Chambers up to reflection}&1&9&14&45&78&157&292
+\end{array}
+\]
+
+\newpage
+\section{A finite cover of real distance orders}
+\begin{lemma}\label{round}
+For every separated real ruler the integer ruler $y_i=\lfloor2x_i\rfloor$
+has the same strict order of pairwise distances.
+\end{lemma}
+\begin{proof}
+Writing $2x_i=y_i+e_i$ with $0\le e_i<1$ gives
+$|y_j-y_i-2\delta_{ij}|<1$. Each doubled distance is at least two.
+Two distinct doubled distances differ by at least two, so their integer
+representatives stay strictly ordered.
+\end{proof}
+The factor two is sharp for this flooring rule. For $0<s<2$, take
+$0,\,4/s+1/2,\,8/s$. The two gaps differ by one, the smaller exceeds one,
+and the full span differs from either gap by at least one. Scaling by $s$
+and flooring gives $0,4,8$.
+
+Consider any subset of placed marks, and sort its rounded distances as
+$D_1<\cdots<D_h$. The corresponding real distances $u_j$ satisfy $u_j\ge j$
+and $u_j-u_i\ge j-i$. The strict error bound in Lemma~\ref{round} and integrality
+therefore give
+\begin{equation}
+D_j\ge2j,\qquad D_j-D_i\ge2(j-i)-1\quad(i<j).
+\label{packing}
+\end{equation}
+An interval of $m$ consecutive marks contains $\binom m2$ separated positive
+distances. Its real span is at least $\binom m2$, and its rounded span
+is at least $m(m-1)$.
+
+\paragraph{Search below 40.}
+Orient a ruler so its first gap is smaller than its last. The two gaps are
+distinct and their comparison survives rounding. For $x_7<40$ the rounded
+last mark is at most 79. Starting from $y_0=0$, append each integer $y_k$ in
+the closed range
+\begin{equation}
+ \max_{i<k}\{y_i+(k-i+1)(k-i)\}\ \le y_k\le 79-(8-k)(7-k).
+\label{bounds}
+\end{equation}
+Keep a prefix if its distances satisfy \eqref{packing}. At the last insertion
+also require $y_7-y_6>y_1$. The lower bound in \eqref{bounds} follows by applying
+the span bound to each interval ending at $k$; the upper bound reserves
+enough length for the final $8-k$ marks. Each prefix of the rounded image of
+every short real ruler therefore survives. At a leaf record the ordered list
+of its 28 labelled pairs. Deduplication merges identical lists. This search
+gives 121,177 integer representatives and 14,281 distinct orders.
+
+\paragraph{Why a grid test alone would be insufficient.}
+The marks of a chamber vertex solve a rational linear system, but no small
+common denominator is assumed. The rounded points here encode only orders.
+All subsequent feasibility, optimality and uniqueness statements concern
+the original continuous polyhedra in those orders.
+
+\newpage
+\section{Dual certificates and a sharp witness}
+Let $g_k=x_{k+1}-x_k$ for $0\le k<7$. Each distance is a sum of consecutive
+gaps. Successive differences of the ordered interval rows, starting against
+the zero row, give the $28\times7$ chamber matrix $A$. The primal problem and
+the identity checked for a certificate are
+\[
+ \min\{\one^Tg:Ag\ge\one\},\qquad
+ w^TA=D\one^T,\quad D\in\mathbb Z_{>0},\quad w\in\mathbb Z_{\ge0}^{28}.
+\]
+Every feasible point has length at least $t=\sum_i w_i/D$. At equality,
+$A_i g=1$ for all $i$ with $w_i>0$. Of the 14,281 orders, 13,977 have a
+certified lower bound of at least 40. In each of the other 304 orders an
+integer feasible point attains the bound, and the positive-weight rows
+have rank seven. This proves the strict subthreshold classification.
+
+\paragraph{The chamber attaining 40.}
+Let $P=(0,2,3,15,22,26,63/2,40)$, and write a point in its chamber as
+$(0,a,b,c,d,e,f,z)$. Each expression in the table is at least one.
+The first is a distance, and the other five are differences between
+successive distances in the order at $P$.
+\begin{center}
+\begin{tabular}{lr@{\hspace{2.2em}}lr}
+\toprule
+Expression&Weight&Expression&Weight\\ \midrule
+$b-a$&18&$(c-b)-(e-c)$&2\\
+$a-(b-a)$&7&$(z-e)-(c-a)$&4\\
+$(e-d)-b$&6&$(d-b)-(z-d)$&3\\ \bottomrule
+\end{tabular}
+\end{center}
+Their weighted sum is $z$. The weights sum to 40, so $z\ge40$.
+At equality all six expressions equal one. The first two fix $a=2,b=3$.
+The last expression gives $d=22$, then $e=26$ and $c=15$. The adjacent
+comparisons $(z-f)+1\le f-d$ and $(f-e)+1\le d-c$ give $63/2\le f\le32$.
+
+For the converse, label the pairs by their distance order at $P$.
+The first row below gives twice the distances at $P$; the second gives
+the distances at $f=32$, in the \emph{same} pair order. Each row is split
+after entry 14 for readability.
+\begin{align*}
+2d(P):\ &2,4,6,8,11,14,17,19,22,24,26,28,30,33,\\
+        &36,38,40,44,46,48,50,52,57,59,63,74,76,80.\\
+d(32):\ &1,2,3,4,6,7,8,10,11,12,13,14,15,17,\\
+        &18,19,20,22,23,24,25,26,29,30,32,37,38,40.
+\end{align*}
+Both endpoints satisfy all comparisons. Convexity puts the entire segment
+in the chamber. Its left endpoint is a vertex of the optimal face and hence
+of the chamber. This proves attainment and the threshold $F_8=40$.
+
+\newpage
+\section{Classification at the threshold}
+For any number of marks and any bound $B>0$, scale a ruler of length
+$0<L\le B$ by $B/L$. The order is unchanged, and each separation inequality
+is preserved. Thus every order realized at length at most $B$ is realized
+at length exactly $B$. When $2B$ is an integer, Lemma~\ref{round} now
+gives a representative with fixed endpoints 0 and $2B$.
+
+For $B=40$ place 0 and 80 first. Insert the six remaining marks from the
+left. At position $k$ use the lower bound in \eqref{bounds} and the upper
+bound $80-(7-k)(8-k)$. Apply \eqref{packing} to the entire placed subset,
+including the right endpoint. Keep $y_1<80-y_6$ at the final insertion.
+The dilation and rounding argument covers every chamber with minimum at
+most 40. It is possible for an integer representative to encode an order
+whose real chamber has minimum above 40; a dual certificate resolves it.
+
+A second traversal inserts the marks from the right. For its sorted distances
+it sets $v_0=0$, computes $v_r=\max(v_{r-1}+4,2D_r-1)$, and keeps the
+partial ruler when $v_r\le2D_r+1$ for every $r$. Expanding gives
+\[
+ v_r=\max\!\left(4r,\ \max_{1\le i\le r}(2D_i-1+4(r-i))\right).
+\]
+The first term yields $D_r\ge2r$ by integrality, and the remaining terms yield
+the second inequality in \eqref{packing}. The two traversals recover the
+same set of orders.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Fixed-endpoint enumeration, up to reflection & Count\\ \midrule
+Rounded representatives & 56,464\\
+Distinct labelled orders & 15,395\\
+Orders with certified lower bound $>40$ & 14,799\\
+Orders with attained minimum $<40$ & 304\\
+Orders with attained minimum $=40$ & 292\\ \bottomrule
+\end{tabular}
+\end{center}
+
+For each of the 596 orders attaining a lower bound at most 40, impose equality
+on the positive-weight rows. The checker in physical mark coordinates finds
+at least six pivots. Seven pivots give a point, tested against every row.
+Six pivots give an affine line $u+tv$. Intersecting all 28 halfspaces on that
+line gives a closed interval, possibly a singleton. The feasible section is
+bounded because all marks lie between 0 and 40 on the optimal face.
+At minimum 40 the intersections give 291 integral singleton faces and the
+one segment of Section~3. A separate implementation in gap coordinates
+recovers the same endpoints using the same certificates. This establishes
+the last assertion of Theorem~\ref{main}, including uniqueness of the
+fractional vertex up to reflection.
+
+\newpage
+\section{Formalization and computational evidence}
+The Lean development represents the eight marks by the values of a function
+on indices 0 through 7. An admissible order is a permutation of all 28
+labelled pairs. The predicate \texttt{attainable} requires a separated
+anchored ruler, chamber minimality, extremality and a nonintegral mark.
+Extremality is expressed by the midpoint criterion for a real convex set.
+
+The coverage proof turns an arbitrary short ruler, after a possible
+reflection, into a member of the explicit search tree. For a long candidate
+order Lean checks the dual length inequality. For a short order it checks an
+integer witness and fourteen linear implications on the sublevel set at the
+witness length, one lower and one upper bound for each of seven gaps.
+The table lookup checks equality of the complete ordered arrays. The final
+statement \texttt{EightMark.F8\_eq\_40} asserts both attainability at 40 and
+the lower bound on every attainable length over a linearly ordered field.
+
+For \texttt{EightMark.short\_face\_unique}, let $x,y$ be minimizers of the
+same length $L<40$ in the same chamber. The point $(39x+y)/40$ also minimizes
+length. All its marks and those of $x$ are integers by the subthreshold
+result. Each coordinate moves by at most $L/40<1$, so none can change.
+It follows that $x=y$.
+
+\paragraph{Trust and reproduction.}
+Lean 4.35.0 uses kernel reduction for the 14,281 local certificate judgments.
+The final finite search-to-table inclusion uses native evaluation. The printed
+axioms for both main theorems are \texttt{propext}, \texttt{Classical.choice},
+\texttt{Quot.sound} and \texttt{allLeaves.\_native.decide.ax\_1\_1}. The full
+292-chamber boundary count is established by exact integer and rational
+computations. The supplied replays share certificates and differ in traversal
+and linear algebra. Floating-point optimization was used to discover
+certificate weights. The exact replays require only the Python standard
+library. The companion repository provides the archives, both checkers, the
+Lean source and the printed theorem signatures at
+\url{https://github.com/Bjjd-gjg/1}. From its root run
+\texttt{python reproduce.py exact} or \texttt{python reproduce.py lean}.
+
+\paragraph{Scope.}
+The classification answers the eight-mark case of Notik's proximity
+question. Whether the gap between the first fractional chamber optimum and
+the global optimum follows any uniform law in the number of marks remains open.
+
+\paragraph{Research process.}
+This preprint was prepared with computer and AI assistance. Codex assisted
+with the mathematical arguments, search and verification programs, Lean proof
+development, and manuscript drafting. The accompanying artifacts allow the
+calculations and formal statements to be checked directly.
+
+\begin{thebibliography}{9}\small
+\bibitem{Notik}
+E. Notik, \emph{Golomb rulers with real marks: the real and integer optima
+agree up to ten marks}, arXiv:2611.22656v2 (2026).
+\href{https://arxiv.org/abs/2611.22656v2}{arXiv record}.
+\bibitem{Beck}
+M. Beck, T. Bogart and T. Pham, Enumeration of Golomb rulers and acyclic
+orientations of mixed graphs, \emph{Electron. J. Combin.} \textbf{19}(3)
+(2012), P42. \href{https://doi.org/10.37236/2741}{doi:10.37236/2741}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,52 @@
+{
+  "representatives": 56464,
+  "orders": 15395,
+  "supplementary_certificates": 3924,
+  "order_sha256": "d1dc3a08fb6d66d6c78c93f58256294d666648575c4181f71b4981ed156f0cfb",
+  "candidates_with_lower_bound_above_40": 14799,
+  "candidates_with_minimum_below_40": 304,
+  "chambers_at_40": 292,
+  "dimensions": {
+    "0": 291,
+    "1": 1
+  },
+  "vertex_counts": [
+    {
+      "vertices": 1,
+      "fractional_vertices": 0,
+      "chambers": 291
+    },
+    {
+      "vertices": 2,
+      "fractional_vertices": 1,
+      "chambers": 1
+    }
+  ],
+  "chambers_with_fractional_vertices": [
+    {
+      "order": "0700011619121b17130d081a0214180e09030f0a1504100b05110c06",
+      "vertices": [
+        [
+          "0",
+          "2",
+          "3",
+          "15",
+          "22",
+          "26",
+          "63/2",
+          "40"
+        ],
+        [
+          "0",
+          "2",
+          "3",
+          "15",
+          "22",
+          "26",
+          "32",
+          "40"
+        ]
+      ]
+    }
+  ]
+}

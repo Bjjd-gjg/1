@@ -1,0 +1,5 @@
+RulerCover.exists_at_cap {F : Type} [Field F] [LE F] [LT F] [LawfulOrderLT F] [IsLinearOrder F] [OrderedRing F]
+  (n last : Nat) (x : Nat → F) (B : F) (s : Separated n x) (zero : x 0 = 0) (positive : 0 < x last)
+  (below : x last ≤ B) :
+  ∃ y, y 0 = 0 ∧ y last = B ∧ Separated n y ∧ ∀ (p q : Edge), distance x p < distance x q ↔ distance y p < distance y q
+'RulerCover.exists_at_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
