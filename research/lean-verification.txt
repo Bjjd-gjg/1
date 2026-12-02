@@ -1,0 +1,95 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+PinnedDimension.cube_feasible {F : Type} [Lean.Grind.CommRing F] [LE F] [LT F] [Std.LawfulOrderLT F]
+  [Std.IsLinearOrder F] [Lean.Grind.OrderedRing F] {n : Nat} (z v : Fin n → F)
+  (bound : ∀ (i : Fin n), -1 ≤ 4 * v i ∧ 4 * v i ≤ 1)
+  (gaps :
+    ∀ (e f : PinnedDimension.Edge n),
+      PinnedDimension.forward e →
+        PinnedDimension.forward f →
+          PinnedDimension.dist z e < PinnedDimension.dist z f →
+            PinnedDimension.dist z e + 1 = PinnedDimension.dist z f ∧
+                PinnedDimension.dist v e = PinnedDimension.dist v f ∨
+              PinnedDimension.dist z e + 2 ≤ PinnedDimension.dist z f) :
+  PinnedDimension.chamber z fun i => z i + v i
+PinnedDimension.triple_forced {F : Type} [Lean.Grind.CommRing F] [LE F] [LT F] [Std.LawfulOrderLT F]
+  [Std.IsLinearOrder F] [Lean.Grind.OrderedRing F] {n : Nat} (z x : Fin n → F) (fit : PinnedDimension.chamber z x)
+  (a b u v w : Fin n) (hab : a ≤ v ∧ b ≤ v) (huw : u ≤ w) (ha : z a = 1) (hb : z b = 3) (triple : z w = z u + z v - 2)
+  (anchors : x a = 1 ∧ x b = 3) : x w = x u + x v - 2
+PinnedDimension.frame_rigidity {F : Type} [Lean.Grind.CommRing F] [LE F] [LT F] [Std.LawfulOrderLT F]
+  [Std.IsLinearOrder F] [Lean.Grind.OrderedRing F] (reference competitor : Nat → F) (depth : Nat)
+  (start : reference 0 = competitor 0)
+  (step :
+    ∀ (i : Nat), i < depth → reference (i + 1) = 2 * reference i + 1 ∧ 2 * competitor i + 1 ≤ competitor (i + 1)) :
+  reference depth ≤ competitor depth ∧
+    (competitor depth ≤ reference depth → ∀ (j : Nat), j ≤ depth → competitor j = reference j)
+'PinnedDimension.cube_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PinnedDimension.triple_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PinnedDimension.frame_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+PinnedTreeQuota.unique_on_forest {es : List PinnedTreeQuota.Edge} (order : PinnedTreeQuota.LeafOrder es)
+  (f g : PinnedTreeQuota.Edge → Bool) (same : ∀ (v : Nat), PinnedTreeQuota.load es f v = PinnedTreeQuota.load es g v)
+  (e : PinnedTreeQuota.Edge) : e ∈ es → f e = g e
+'PinnedTreeQuota.unique_on_forest' depends on axioms: [propext, Quot.sound]
+PinnedSecondOrder.finite_sidon {j : Nat} (hj : j < 103) :
+  (PinnedSecondOrder.sums (PinnedSecondOrder.scaled (4 + 2 * j))).Nodup
+'PinnedSecondOrder.finite_sidon' depends on axioms: [propext, Quot.sound, PinnedSecondOrder.table._native.decide.ax_1_1]
+MidpointGapEquations.no_extensions {j : Nat} (hj : j < 11) (p q : MidpointGapEquations.Pair)
+  (hp : p ∈ MidpointGapEquations.pairs (MidpointGapEquations.labels (4 + 2 * j)))
+  (hq : q ∈ MidpointGapEquations.pairs (MidpointGapEquations.labels (4 + 2 * j))) (hne : (p == q) = false)
+  (lo : -1 ≤ MidpointGapEquations.carry p q) (hi : MidpointGapEquations.carry p q ≤ 1)
+  (hc : MidpointGapEquations.compact (4 + 2 * j) p q = true) (zs : List Nat) :
+  MidpointGapEquations.base (4 + 2 * j) p q +
+      6 * MidpointGapEquations.eval (MidpointGapEquations.coeffs (4 + 2 * j) p q) zs ≠
+    0
+'MidpointGapEquations.no_extensions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ MidpointGapEquations.smallTable._native.decide.ax_1_1]
+PinnedForestStability.forest_budget (f : PinnedForestStability.Forest) :
+  (PinnedForestStability.totals f).active + (PinnedForestStability.totals f).roots ≤
+    3 * (PinnedForestStability.totals f).charge
+PinnedForestStability.lift_brackets {F I : Type} [Lean.Grind.CommRing F] [LE F] [LT F] [Std.LawfulOrderLT F]
+  [Std.IsLinearOrder F] [Lean.Grind.OrderedRing F] (u w : F) (hu : u ≤ w) (a b : I → F) :
+  ∃ c, ∀ (i : I), u ≤ a i + b i - c i ∧ a i + b i - c i ≤ w
+'PinnedForestStability.forest_budget' depends on axioms: [propext, Quot.sound]
+'PinnedForestStability.lift_brackets' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightSlidingPair.bounds {F : Type} [Lean.Grind.CommRing F] [LE F] [LT F] [Std.LawfulOrderLT F] [Std.IsLinearOrder F]
+  [Lean.Grind.OrderedRing F] (x : Fin 8 → F) (hc : EightSlidingPair.chamber x) :
+  51 ≤ x 7 ∧
+    (x 7 ≤ 51 → x 0 = 0 ∧ x 2 = x 1 + 1 ∧ x 3 = 26 ∧ x 4 = 32 ∧ x 5 = 39 ∧ x 6 = 41 ∧ x 7 = 51 ∧ 3 ≤ x 1 ∧ x 1 ≤ 4)
+EightSlidingPair.minimum_iff {F : Type} [Lean.Grind.CommRing F] [LE F] [LT F] [Std.LawfulOrderLT F]
+  [Std.IsLinearOrder F] [Lean.Grind.OrderedRing F] (x : Fin 8 → F) :
+  EightSlidingPair.chamber x ∧ x 7 = 51 ↔ ∃ t, 3 ≤ t ∧ t ≤ 4 ∧ x = EightSlidingPair.moving t
+'EightSlidingPair.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightSlidingPair.minimum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightSlidingPair.individually_pinned {F : Type} [Lean.Grind.CommRing F] [LE F] [LT F] [Std.LawfulOrderLT F]
+  [Std.IsLinearOrder F] [Lean.Grind.OrderedRing F] (x y : Fin 8 → F) (k : Fin 8)
+  (hx : EightSlidingPair.chamber x ∧ x 7 = 51) (hy : EightSlidingPair.chamber y ∧ y 7 = 51)
+  (same : ∀ (j : Fin 8), j ≠ k → x j = y j) : x = y
+'EightSlidingPair.individually_pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulerLift.extended_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulerLift.optimal_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulerLift.preserves_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedCore.closedChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedCore.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixEndpoint.all_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixEndpoint.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixEndpoint.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixEndpoint.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+FractionalLength.all_from_seven (R : Type) [CommRing R] [LE R] [LT R] [LawfulOrderLT R] [IsLinearOrder R]
+  [OrderedRing R] (n : Nat) (hn : 7 ≤ n) : existsOdd R (n - 1)
+'FractionalLength.seed7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FractionalLength.seed8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FractionalLength.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FractionalLength.all_from_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+FractionalLength.strictly_fractional_all {F : Type} [Field F] [LE F] [LT F] [LawfulOrderLT F] [IsLinearOrder F]
+  [OrderedRing F] (n : Nat) (hn : 7 ≤ n) :
+  ∃ es x a,
+    es.Perm (edges (n - 1)) ∧
+      unitChamber es x ∧
+        2 * x (n - 1) = ↑a ∧
+          a % 2 = 1 ∧
+            (¬∃ z, x (n - 1) = ↑z) ∧
+              ∀ (y : Nat → F),
+                unitChamber es y → x (n - 1) ≤ y (n - 1) ∧ (y (n - 1) ≤ x (n - 1) → ∀ (i : Nat), i ≤ n - 1 → y i = x i)
+'FractionalLength.strictly_fractional_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rebuilt 12 Lean modules.

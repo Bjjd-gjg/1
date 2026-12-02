@@ -1,0 +1,3 @@
+PinnedSecondOrder.finite_sidon {j : Nat} (hj : j < 103) :
+  (PinnedSecondOrder.sums (PinnedSecondOrder.scaled (4 + 2 * j))).Nodup
+'PinnedSecondOrder.finite_sidon' depends on axioms: [propext, Quot.sound, PinnedSecondOrder.table._native.decide.ax_1_1]

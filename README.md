@@ -6,6 +6,8 @@ The least length of a nonintegral vertex minimizing length in its own eight-mark
 
 [Read the paper (PDF)](paper/eight-mark-golomb.pdf) · [Editable LaTeX source](paper/eight-mark-golomb.tex) · [中文形式化验证过程](docs/formal-verification.zh.md)
 
+**Further research, 2 December 2026.** The selected research notes develop the asymptotic dimension and structure of individually pinned optimal faces, and a separate construction of unique shortest rulers with prescribed length denominators. The collection includes proofs, exact examples, Lean sources and reproduction commands. [Research notes and verification guide](research/README.md)
+
 ## What is verified
 
 | Claim | Evidence |
